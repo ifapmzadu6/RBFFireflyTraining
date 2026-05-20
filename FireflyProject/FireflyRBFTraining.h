@@ -39,7 +39,7 @@ private:
     
 public:
     //コンストラクタ
-    FireflyRBFTraining(int dim, int rbfCount, int fireflyCount, double attractiveness, double gumma, int maxGeneration);
+    FireflyRBFTraining(int dim, int rbfCount, int fireflyCount, double attractiveness, double gumma, int maxGeneration, double alpha = 0.1, double attractivenessMin = 0.0);
     
     //Fireflyの初期化
     void makeFireflyWithRandom();
