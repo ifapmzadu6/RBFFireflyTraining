@@ -25,6 +25,9 @@ Firefly::Firefly(const Firefly &obj)
 }
 
 void Firefly::calcFitness(const std::vector<std::vector<double>> &inputs, const std::vector<std::vector<double>> &outputs, std::mt19937 &mt, std::uniform_real_distribution<double> &score) {
+    (void)mt;
+    (void)score;
+
     std::vector<std::vector<double>> tmpRbfOutput(inputs.size(), std::vector<double>(rbfCount, 0.0));
     auto cr_rIIter = tmpRbfOutput.begin();
     auto cr_rIIterEnd = tmpRbfOutput.end();
@@ -97,7 +100,7 @@ std::vector<double> Firefly::output(const std::vector<double> &input) const {
     return output;
 }
 
-const double Firefly::normToFirefly(const Firefly &firefly) const {
+double Firefly::normToFirefly(const Firefly &firefly) const {
     double radius = 0.0;
     
     auto di_w1IIter = weights.begin();
@@ -109,7 +112,7 @@ const double Firefly::normToFirefly(const Firefly &firefly) const {
         auto di_w2JIter = (*di_w2IIter).begin();
         while (di_w1JIter != di_w1JIterEnd) {
             double d = (*di_w1JIter) - (*di_w2JIter);
-            radius = d * d;
+            radius += d * d;
             ++di_w1JIter; ++di_w2JIter;
         }
         ++di_w1IIter; ++di_w2IIter;
@@ -124,7 +127,7 @@ const double Firefly::normToFirefly(const Firefly &firefly) const {
         auto di_c2JIter = (*di_c2IIter).begin();
         while (di_c1JIter != di_c1JIterEnd) {
             double d = (*di_c1JIter) - (*di_c2JIter);
-            radius = d * d;
+            radius += d * d;
             ++di_c1JIter; ++di_c2JIter;
         }
         ++di_c1IIter; ++di_c2IIter;

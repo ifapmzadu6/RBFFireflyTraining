@@ -14,10 +14,8 @@
 #include <future>
 
 
-FireflyRBFTraining::FireflyRBFTraining(int dim, int rbfCount, int fireflyCount, double attractiveness, double gumma, int maxGeneration)
-: dim(dim), rbfCount(rbfCount), fireflyCount(fireflyCount), attractiveness(attractiveness), gumma(gumma), maxGeneration(maxGeneration) {
-    this->attractivenessMin = 0.2;
-    this->alpha = gumma;
+FireflyRBFTraining::FireflyRBFTraining(int dim, int rbfCount, int fireflyCount, double attractiveness, double gumma, int maxGeneration, double alpha, double attractivenessMin)
+: maxGeneration(maxGeneration), dim(dim), rbfCount(rbfCount), fireflyCount(fireflyCount), attractiveness(attractiveness), attractivenessMin(attractivenessMin), gumma(gumma), alpha(alpha) {
 }
 
 void FireflyRBFTraining::makeFireflyWithRandom() {

@@ -46,7 +46,7 @@ public:
     //適応度を計算
     void calcFitness(const std::vector<std::vector<double>> &inputs, const std::vector<std::vector<double>> &outputs, std::mt19937 &mt, std::uniform_real_distribution<double> &score);
     //距離
-    const double normToFirefly(const Firefly &firefly) const;
+    double normToFirefly(const Firefly &firefly) const;
     //移動  firefly <- (1-beta)*firefly + beta*firefly + (rand-1/2) （乱数は一様分布を与える）
     void moveToFirefly(const Firefly &firefly, double &alpha, std::mt19937 &mt, std::uniform_real_distribution<double> &score);
     //ランダムに移動  t <- t + alpha*(rand-1/2)*L　（乱数は正規分布を与える）
